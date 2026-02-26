@@ -1,0 +1,51 @@
+public class Boiler {
+
+    private static Boiler instancia;
+
+    private boolean empty;
+    private boolean resistanceOn;
+
+    
+    private Boiler() {
+        empty = true;
+        resistanceOn = false;
+    }
+
+    public static Boiler getInstance() {
+        if (instancia == null) {
+            instancia = new Boiler();
+        }
+        return instancia;
+    }
+
+    
+    public void llenar() {
+        if (empty && !resistanceOn) {
+            empty = false;
+            System.out.println("Boiler lleno con mezcla");
+        } else {
+            System.out.println("No se puede llenar.");
+        }
+    }
+
+    
+    public void mezclar() {
+        if (!empty && !resistanceOn) {
+            resistanceOn = true;
+            System.out.println("Mezclando el chocolate ");
+        } else {
+            System.out.println("No se puede mezclar.");
+        }
+    }
+
+    
+    public void vaciar() {
+        if (!empty && resistanceOn) {
+            empty = true;
+            resistanceOn = false;
+            System.out.println("Boiler vaciado");
+        } else {
+            System.out.println("No se puede vaciar.");
+        }
+    }
+}
